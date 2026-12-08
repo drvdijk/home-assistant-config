@@ -1,0 +1,21 @@
+ster_effect:
+  alias: Ster effect
+  description: Springt bij elke aanroep naar het volgende effect van de kerstster.
+  icon: mdi:star-shooting
+  mode: single
+  sequence:
+  - variables:
+      effects:
+      - candle
+      - fire
+      - prism
+      - opal
+      - glisten
+      current: '{{ state_attr(''light.kerstster'', ''effect'') }}'
+      next_effect: '{% set i = effects.index(current) if current in effects else -1
+        %}{{ effects[(i + 1) % (effects | length)] }}'
+  - action: light.turn_on
+    target:
+      entity_id: light.kerstster
+    data:
+      effect: '{{ next_effect }}'

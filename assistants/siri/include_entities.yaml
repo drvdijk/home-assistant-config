@@ -15,3 +15,5 @@ include_entities:
   - light.Hal
   - light.Overloop
   - light.toms_nachtlamp
+  - light.sonos
+  - script.ster_effect
