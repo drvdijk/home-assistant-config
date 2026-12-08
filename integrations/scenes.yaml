@@ -1,0 +1,7 @@
+---
+# Handles loading scenes
+#
+# https://www.home-assistant.io/docs/scene/
+#
+scene: !include ../scenes.yaml
+#scene split: !include_dir_list ../scenes

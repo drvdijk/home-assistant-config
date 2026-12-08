@@ -19,3 +19,5 @@ light.Hal:
   expose: true
 light.Overloop:
   expose: true
+light.sonos:
+  expose: true

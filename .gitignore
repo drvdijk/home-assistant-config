@@ -7,6 +7,7 @@
 *.pyc
 
 # Ignoring directories
+.cache
 .cloud
 .storage
 deps
@@ -14,6 +15,7 @@ deps
 # Ignore specific files
 ip_bans.yaml
 secrets.yaml
+.ha_run.lock
 
 # Keep
 !.gitkeep
