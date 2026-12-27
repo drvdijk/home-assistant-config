@@ -17,3 +17,4 @@ include_entities:
   - light.toms_nachtlamp
   - light.sonos
   - script.ster_effect
+  - scene.tom_prism
