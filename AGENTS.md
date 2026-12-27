@@ -1,6 +1,6 @@
 # Home Assistant config
 
-Configuration for a personal Home Assistant instance on a Raspberry Pi 5. On the Pi, `/config` itself is the git working tree of this repo (branch `master`). Agents work in a separate clone. Changes take effect only after the user pulls them on the Pi and reloads or restarts Home Assistant.
+Configuration for a personal Home Assistant instance on a Raspberry Pi 5. On the Pi, `/config` itself is the git working tree of this repo (branch `main`). Agents work in a separate clone. Changes take effect only after the user pulls them on the Pi and reloads or restarts Home Assistant.
 
 ## Boundaries
 
