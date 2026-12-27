@@ -30,7 +30,7 @@ One file per purpose:
 ## Pitfalls
 
 - A file loaded through `!include` must exist, even if it is empty. Otherwise HA cannot load the config. Keep the empty file, or remove the reference as well.
-- The HomeKit Bridge has `auto_start: false` and starts after Z-Wave. Changes to the bridge require an HA restart.
+- The HomeKit Bridge starts by itself once HA has finished starting, even if Z-Wave is down. Changes to the bridge require an HA restart.
 - Before renaming an entity ID, search the whole repo for the old name. References are not updated automatically.
 - HomeKit remembers the name an accessory had when it was paired. Report it if a change affects a name or entity in the bridge.
 

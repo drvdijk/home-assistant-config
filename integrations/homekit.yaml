@@ -5,10 +5,6 @@
 # https://www.home-assistant.io/integrations/homekit
 #
 homekit:
- # Stop the HomeKit Server from starting automatically after the Home Assistant
- # Core Setup is done (zwave needs to start first).
- auto_start: false
-
  name: Spiegell
 
  # Filter for entities to be included / excluded from HomeKit.
