@@ -1,0 +1,52 @@
+---
+# Sends an email with everything that needs attention, only if there is anything.
+# Urgent items are checked every morning, everything else on Mondays.
+id: house_overview
+alias: Overzicht huis
+description: 'Mailt wat aandacht vraagt: dagelijks wat haast heeft, maandag alles'
+mode: single
+triggers:
+  - trigger: time
+    at: '08:00:00'
+variables:
+  urgent: |
+    {% set ns = namespace(items=[]) %}
+    {% for s in states.sensor | selectattr('state', 'eq', 'dead') %}
+      {% set ns.items = ns.items + ['Z-Wave reageert niet: ' ~ s.name | replace(' Node status', '')] %}
+    {% endfor %}
+    {% set last = states('sensor.backup_last_successful_automatic_backup') | as_datetime(none) %}
+    {% if last is none or now() - last > timedelta(days=2) %}
+      {% set ns.items = ns.items + ['Back-up: geen geslaagde back-up in de laatste 2 dagen'] %}
+    {% endif %}
+    {{ ns.items }}
+  weekly: |
+    {% set ns = namespace(items=[]) %}
+    {% for u in states.update | selectattr('state', 'eq', 'on') %}
+      {% set ns.items = ns.items + ['Update: ' ~ (u.attributes.title or u.name) ~ ' ' ~ u.attributes.latest_version] %}
+    {% endfor %}
+    {% for s in states.sensor | selectattr('attributes.device_class', 'defined') | selectattr('attributes.device_class', 'eq', 'battery') %}
+      {% if s.state | is_number and s.state | float < 25 %}
+        {% set ns.items = ns.items + ['Batterij: ' ~ s.name ~ ' ' ~ s.state | round(0) ~ '%'] %}
+      {% endif %}
+    {% endfor %}
+    {% for s in states.binary_sensor | selectattr('attributes.device_class', 'defined') | selectattr('attributes.device_class', 'eq', 'battery') | selectattr('state', 'eq', 'on') %}
+      {% set ns.items = ns.items + ['Batterij: ' ~ s.name] %}
+    {% endfor %}
+    {% for l in states.light | selectattr('state', 'eq', 'unavailable') %}
+      {% set ns.items = ns.items + ['Onbereikbaar: ' ~ l.name] %}
+    {% endfor %}
+    {{ ns.items }}
+  items: "{{ urgent + weekly if now().weekday() == 0 else urgent }}"
+conditions:
+  - condition: template
+    value_template: "{{ items | count > 0 }}"
+actions:
+  - action: notify.send_message
+    target:
+      entity_id: notify.mail_daan
+    data:
+      title: "Huis: {{ items | count }} {{ 'punt' if items | count == 1 else 'punten' }}"
+      message: |-
+        {% for item in items -%}
+        - {{ item }}
+        {% endfor %}
