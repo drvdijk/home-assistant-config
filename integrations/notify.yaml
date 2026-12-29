@@ -14,5 +14,3 @@ notify:
     name: "Notifications group"
     services:
       - service: drvd
-#      - service: mobile_app_itried
-#      - service: mobile_app_minipad
