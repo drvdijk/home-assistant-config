@@ -1,0 +1,25 @@
+---
+binary_sensor.huiskamer_rook:
+  name: Huiskamer rook
+  linked_battery_sensor: sensor.smoke_detector_battery_level_3
+binary_sensor.hal_rook:
+  name: Hal rook
+  linked_battery_sensor: sensor.smoke_detector_battery_level_4
+binary_sensor.overloop_rook:
+  name: Overloop rook
+  linked_battery_sensor: sensor.overloop_battery_level
+binary_sensor.zolder_rook:
+  name: Zolder rook
+  linked_battery_sensor: sensor.smoke_detector_battery_level_2
+binary_sensor.studeerkamer_rook:
+  name: Studeerkamer rook
+  linked_battery_sensor: sensor.smoke_detector_battery_level
+binary_sensor.pieterkamer_rook:
+  name: Pieterkamer rook
+  linked_battery_sensor: sensor.node_24_battery_level
+binary_sensor.kinderkamer_rook:
+  name: Kinderkamer rook
+  linked_battery_sensor: sensor.smoke_detector_battery_level_5
+binary_sensor.stookhok_co:
+  name: Stookhok CO
+  linked_battery_sensor: sensor.stookhok_co_battery_level

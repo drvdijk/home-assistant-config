@@ -17,3 +17,11 @@ include_entities:
   - light.toms_nachtlamp
   - script.ster_effect
   - scene.tom_prism
+  - binary_sensor.huiskamer_rook
+  - binary_sensor.hal_rook
+  - binary_sensor.overloop_rook
+  - binary_sensor.zolder_rook
+  - binary_sensor.studeerkamer_rook
+  - binary_sensor.pieterkamer_rook
+  - binary_sensor.kinderkamer_rook
+  - binary_sensor.stookhok_co
