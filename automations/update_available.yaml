@@ -1,0 +1,58 @@
+---
+# Sends an email as soon as an update becomes available.
+#
+# https://www.home-assistant.io/triggers/update.became_available/
+#
+# New add-ons and devices have to be added to this list by hand.
+id: update_available
+alias: Update beschikbaar
+description: 'Mailt zodra er een update beschikbaar is'
+mode: queued
+max: 25
+triggers:
+  - trigger: update.became_available
+    target:
+      entity_id:
+        # Home Assistant
+        - update.home_assistant_core_update
+        - update.home_assistant_operating_system_update
+        - update.home_assistant_supervisor_update
+        # Add-ons
+        - update.argonone_active_linear_cooling_update
+        - update.cloudflared_update
+        - update.esphome_update
+        - update.hassos_i2c_configurator_update
+        - update.samba_share_update
+        - update.ssh_web_terminal_update
+        - update.studio_code_server_update
+        - update.z_wave_js_update
+        # Raspberry Pi
+        - update.raspberry_pi_5_firmware
+        # Z-Wave
+        - update.eettafel_firmware
+        - update.hal_firmware
+        - update.huiskamer_firmware
+        - update.keuken_firmware
+        - update.kinderkamer_firmware
+        - update.overloop_firmware
+        - update.pieterkamer_firmware
+        - update.slaapkamer_firmware
+        - update.stookhok_co_firmware
+        - update.studeerkamer_firmware
+        - update.z_wave_usb_stick_firmware
+        - update.zolder_firmware
+conditions: []
+actions:
+  - variables:
+      naam: "{{ trigger.to_state.attributes.title or trigger.to_state.name }}"
+  - action: notify.send_message
+    target:
+      entity_id: notify.mail_daan
+    data:
+      title: "Update: {{ naam }} {{ trigger.to_state.attributes.latest_version }}"
+      message: >-
+        {{ naam }} kan worden bijgewerkt van
+        {{ trigger.to_state.attributes.installed_version }} naar
+        {{ trigger.to_state.attributes.latest_version }}.
+
+        {{ trigger.to_state.attributes.release_url or '' }}

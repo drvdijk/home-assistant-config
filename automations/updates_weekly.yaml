@@ -1,0 +1,28 @@
+---
+# Sends a weekly email with all updates that are still open.
+# Complements update_available.yaml, which only fires on new updates.
+id: updates_weekly
+alias: Openstaande updates
+description: 'Mailt elke maandagochtend welke updates nog openstaan'
+mode: single
+triggers:
+  - trigger: time
+    at: '08:00:00'
+conditions:
+  - condition: time
+    weekday:
+      - mon
+  - condition: template
+    value_template: "{{ states.update | selectattr('state', 'eq', 'on') | list | count > 0 }}"
+actions:
+  - action: notify.send_message
+    target:
+      entity_id: notify.mail_daan
+    data:
+      title: >-
+        {% set open = states.update | selectattr('state', 'eq', 'on') | list %}{{ open | count }}
+        {{ 'update' if open | count == 1 else 'updates' }} beschikbaar
+      message: |-
+        {% for u in states.update | selectattr('state', 'eq', 'on') | sort(attribute='name') -%}
+        - {{ u.attributes.title or u.name }}: {{ u.attributes.installed_version }} naar {{ u.attributes.latest_version }}
+        {% endfor %}
