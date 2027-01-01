@@ -16,6 +16,7 @@ deps
 ip_bans.yaml
 secrets.yaml
 .ha_run.lock
+esphome/.device-builder*
 
 # Keep
 !.gitkeep
